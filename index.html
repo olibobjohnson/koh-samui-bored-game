@@ -354,6 +354,13 @@ body.athome #mute{display:none}
 .sq.tour img,.sq.helmet img,.sq.beach img,.sq.ws img,.sq.box img,.sq.mm img,.sq.hosp img,.sq.jail img,.sq.police img{object-fit:cover}
 .chars button{overflow:hidden;min-width:0}
 .chars button img{width:100%;max-width:100%;height:clamp(60px,min(22vh,24vw),140px);object-fit:contain}
+.chr img{object-fit:contain;max-width:82%;max-height:82%}
+.prow .chr{display:grid;place-items:center}
+.prow .chr img{width:72%;height:72%;object-fit:contain}
+.plist{grid-auto-rows:minmax(52px,112px);align-content:center}
+.prow .chr{position:relative}
+.prow .chr img{position:absolute;left:14%;top:10%;width:72%;height:72%;max-width:none;max-height:none;object-fit:contain}
+.prow .chr small{bottom:-10px}
 </style>
 </head>
 <body>
