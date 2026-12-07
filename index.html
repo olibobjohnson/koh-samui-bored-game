@@ -301,6 +301,44 @@ body.athome #mute{top:auto;bottom:8px;right:auto;left:8px}
 .ov.inboard .body:has(.rule) p{font-size:min(7.5cqh,3.6cqw)}
 .ov.inboard .body:has(.rule) .die3{width:min(36cqh,24cqw)}
 .ov.inboard .body:has(.rule) .who{font-size:min(5cqh,2.6cqw)}
+
+/* ---- v8: welcome, full-page setup, rotate prompt ---- */
+body.welcome #bg img{width:100%;object-fit:contain}
+body.welcome #mute{display:none}
+.welcome{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2vh;padding:4vh 16px calc(6vh + env(safe-area-inset-bottom));text-align:center}
+.wlogo{width:min(520px,80vw);max-height:30vh;object-fit:contain;filter:drop-shadow(0 8px 16px #0006);animation:pop .6s ease-out;display:none}
+.wtag{margin:0;font:800 clamp(15px,2.6vh,20px) Nunito;color:#fff;text-shadow:0 2px 8px #0009;background:#04303f55;padding:6px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.tap{font-size:clamp(26px,5vh,40px);padding:18px 46px 14px;min-height:0;animation:tapb 1.4s ease-in-out infinite}
+@keyframes tapb{50%{transform:scale(1.07);box-shadow:0 0 0 10px #ffffff44,0 10px 30px #ff8a1c88}}
+.w18{margin:0;font:700 12px Nunito;color:#fff;opacity:.85;text-shadow:0 1px 4px #000a}
+body.athome:not(.welcome) #bg img{width:100%;object-fit:cover;filter:blur(3px) brightness(.85)}
+.setup2{height:100dvh;display:flex;flex-direction:column;gap:clamp(6px,1.6vh,14px);padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:auto}
+.setup2 header{display:flex;align-items:center;justify-content:center;gap:12px}
+.setup2 header img{height:clamp(36px,7vh,64px)}
+.setup2 header h2{font-size:clamp(22px,4.2vh,36px)}
+.plist{flex:1;min-height:0;display:grid;gap:clamp(6px,1.4vh,12px);grid-auto-rows:minmax(48px,1fr);align-content:stretch}
+.prow{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:4px 12px 4px 6px;box-shadow:0 0 0 3px var(--c),0 4px 12px #0002;min-height:0}
+.prow .chr{width:auto;height:min(78px,92%);aspect-ratio:1;box-shadow:0 0 0 2px var(--c)}
+.prow .chr img{width:82%;height:82%}
+.prow input[type=text]{flex:1;border:0!important;box-shadow:none!important;background:transparent!important;font:800 clamp(20px,3.4vh,28px) Nunito!important;padding:6px 4px!important;color:var(--ink)}
+.prow input[type=text]:focus{outline:none;background:#fff3d6!important;border-radius:10px}
+.pctl{display:flex;align-items:center;justify-content:center;gap:16px;font:800 18px Nunito}
+.pctl button{width:52px;height:52px;min-height:0;padding:0;font-size:30px;line-height:1}
+.opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 14px;font:800 clamp(14px,2.2vh,17px) Nunito;box-shadow:0 2px 8px #0002;cursor:pointer}
+.pill input{width:22px;height:22px;accent-color:#ff8a1c}
+.startbtn{font-size:clamp(22px,4vh,30px);padding:14px 20px 10px;min-height:0}
+@media (orientation:landscape){.plist{grid-template-columns:1fr 1fr}.plist.n2{grid-template-columns:1fr 1fr}.setup2 header h2{display:none}
+ .setup2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto;column-gap:16px}
+ .setup2 header{grid-column:1/-1}.plist{grid-column:1;grid-row:2/5}.pctl{grid-column:2;grid-row:2;align-self:end}.opts{grid-column:2;grid-row:3;flex-direction:column}.startbtn{grid-column:2;grid-row:4}#resume{grid-column:2;grid-row:2;align-self:start}}
+.rotgate{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:linear-gradient(#47bdd7ee,#1f7f99f2);color:#fff}
+.rotgate p{margin:0;font:800 18px Nunito}
+.rotgate h2{font-size:34px}
+.phone{width:70px;height:120px;border:6px solid #fff;border-radius:16px;position:relative;animation:rotp 2s ease-in-out infinite;box-shadow:0 8px 20px #0004}
+.phone i{position:absolute;left:50%;bottom:6px;width:14px;height:4px;border-radius:2px;background:#fff;transform:translateX(-50%)}
+@keyframes rotp{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+body.athome #mute{display:none}
+@media (orientation:landscape){body.welcome #bg img{object-position:18% 50%}.welcome{align-items:flex-end;justify-content:center;padding:0 5vw 0 0}.welcome>*{width:min(40vw,340px)}.wtag{border-radius:18px}.tap{padding:16px 10px 12px}}
 </style>
 </head>
 <body>
@@ -4344,32 +4382,36 @@ function musicMenu(){if($('#mm')){$('#mm').remove();return}
  document.body.appendChild(d);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{MUSIC.set(b.dataset.m);SFX.click();d.remove()});
  setTimeout(()=>addEventListener('pointerdown',function f(e){if(!d.contains(e.target)){d.remove();removeEventListener('pointerdown',f)}}),0)}
 setInterval(()=>{if(document.hidden)return;const all=[...document.querySelectorAll('.sq img')];if(!all.length)return;const e=all[Math.random()*all.length|0].parentElement;if(e.classList.contains('alive'))return;e.classList.add('wave');setTimeout(()=>e.classList.remove('wave'),1700)},1800);
-function goFull(){const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(!f||document.fullscreenElement||document.webkitFullscreenElement)return;try{const pr=f.call(d,{navigationUI:'hide'});if(pr&&pr.then)pr.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(_){}}).catch(()=>{})}catch(_){}}
+function goFull(lock=true){const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(!f||document.fullscreenElement||document.webkitFullscreenElement)return;try{const pr=f.call(d,{navigationUI:'hide'});if(pr&&pr.then)pr.then(()=>{if(lock)lockLand()}).catch(()=>{})}catch(_){}}
+function lockLand(){try{screen.orientation.lock('landscape').catch(()=>{})}catch(_){}}
 function toggleFull(){if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else goFull()}
 /* ======= HOME ======= */
 $('#bg img').src=ART.bg;
+function welcome(){document.body.classList.add('athome','welcome');closePop();
+ app.innerHTML=`<div class="welcome"><img class="wlogo" src="${ART.logo}" alt="The Koh Samui Bored Game"><p class="wtag">A bar hoppin' and swappin' party game round Koh Samui</p><button class="go tap" id="tap">Tap to play</button><p class="w18">18+ · drink responsibly</p></div>`;
+ $('#tap').onclick=()=>{SFX.unlock();SFX.cheers();goFull(false);document.body.classList.remove('welcome');setup()}}
+function rotateGate(){return new Promise(res=>{const port=()=>innerHeight>innerWidth;if(!port())return res();
+ const d=document.createElement('div');d.className='rotgate';d.innerHTML=`<div class="phone"><i></i></div><h2 class="o3d">Turn your phone sideways</h2><p>The board plays best in landscape.</p><button id="rgo">Play anyway</button>`;document.body.appendChild(d);
+ const done=()=>{removeEventListener('resize',chk);d.remove();setTimeout(res,250)},chk=()=>{if(!port())done()};addEventListener('resize',chk);d.querySelector('#rgo').onclick=done})}
 function setup(){document.body.classList.add('athome');
  G=null;closePop();const saved=store.get();
  let names=(()=>{try{return JSON.parse(LS.getItem('ksbg-names')||'null')}catch(e){return null}})()||['Player 1','Player 2','Player 3'];
  let chars=(()=>{try{return JSON.parse(LS.getItem('ksbg-chars')||'null')}catch(e){return null}})()||[];
  const fixChars=()=>{const used=new Set();chars=names.map((_,i)=>{let c=chars[i];if(!PIECES.some(x=>x[0]===c)||used.has(c))c=PIECES.find(x=>!used.has(x[0]))[0];used.add(c);return c})};fixChars();
- const draw=()=>{app.innerHTML=`<div class="home"><div class="heroWrap"><img class="hlogo" src="${ART.logo}" alt="The Koh Samui Bored Game"><div class="pieces">${chars.map((k,i)=>`<span style="--c:${COLORS[i]}">${img(k)}</span>`).join('')}</div></div><div class="setup">
-  <p class="tag">A bar hoppin' and swappin' game round the beautiful island of Koh Samui! Pass the phone, roll the die, drink your fingers. First to <b>${RULES.winFingers} fingers</b> wins.</p>
+ const draw=()=>{app.innerHTML=`<div class="setup2"><header><img src="${ART.logo}" alt="The Koh Samui Bored Game"><h2 class="o3d">Who's playing?</h2></header>
   ${saved?`<button class="go" id="resume">Carry on saved game</button>`:''}
-  <div style="display:grid;gap:5px">${names.map((n,i)=>`<div class="row"><button class="chr" data-c="${i}" style="--c:${COLORS[i]}" aria-label="Change ${esc(n)}'s character">${img(chars[i])}<small>change</small></button><input type="text" data-i="${i}" value="${esc(n)}" maxlength="14" aria-label="Player ${i+1} name" style="flex:1"></div>`).join('')}</div>
-  <div class="row"><button id="add" ${names.length>=6?'disabled':''}>+ Player</button><button id="rem" ${names.length<=2?'disabled':''}>− Player</button></div>
-  <label class="ck"><input type="checkbox" id="drink" checked> Drinking game mode (tells you when to actually drink)</label>
-  <label class="ck"><input type="checkbox" id="age"> We are all 18 or over</label>
-  <button class="${saved?'':'go'}" id="start">Start a new game</button>
-  <p class="hint">Best played with your phone sideways. Roll by holding the die and letting go.</p></div></div>`;
+  <div class="plist n${names.length}">${names.map((n,i)=>`<div class="prow" style="--c:${COLORS[i]}"><button class="chr" data-c="${i}" style="--c:${COLORS[i]}" aria-label="Change ${esc(n)}'s character">${img(chars[i])}<small>change</small></button><input type="text" data-i="${i}" value="${esc(n)}" maxlength="14" aria-label="Player ${i+1} name" enterkeyhint="done"></div>`).join('')}</div>
+  <div class="pctl"><button id="rem" ${names.length<=2?'disabled':''} aria-label="Remove a player">−</button><span>${names.length} players</span><button id="add" ${names.length>=6?'disabled':''} aria-label="Add a player">+</button></div>
+  <div class="opts"><label class="pill"><input type="checkbox" id="drink" checked><span>🍺 Drinking mode</span></label><label class="pill"><input type="checkbox" id="age"><span>🔞 We're all 18+</span></label></div>
+  <button class="${saved?'':'go'} startbtn" id="start">Let's play!</button></div>`;
   app.querySelectorAll('input[data-i]').forEach(el=>el.oninput=()=>names[+el.dataset.i]=el.value);
   $('#add').onclick=()=>{names.push('Player '+(names.length+1));fixChars();draw()};
   app.querySelectorAll('.chr').forEach(b=>b.onclick=()=>{const i=+b.dataset.c;
    openPop(`<h2 class="o3d">Pick your character</h2><p>${esc(names[i]||'Player '+(i+1))}, who are you playing as?</p><div class="chars">${PIECES.map(([k,nm])=>{const j=chars.indexOf(k);const mine=j===i,taken=j>=0&&!mine;return`<button data-k="${k}" class="${mine?'mine':''}" ${taken?'disabled':''} style="--c:${COLORS[i]}">${img(k)}<b>${nm}</b>${taken?`<small>${esc(names[j])}</small>`:''}</button>`}).join('')}</div>`,'');
    $('#card').querySelectorAll('.chars button').forEach(x=>x.onclick=()=>{chars[i]=x.dataset.k;SFX.click();closePop();draw()})});
   $('#rem').onclick=()=>{names.pop();chars.length=names.length;draw()};
-  if(saved)$('#resume').onclick=()=>{goFull();G=saved;renderAll();MUSIC.begin();log('Game resumed.');loop()};
-  $('#start').onclick=()=>{if(!$('#age').checked){toast('Tick the 18+ box first');return}goFull();
+  if(saved)$('#resume').onclick=async()=>{goFull();lockLand();await rotateGate();G=saved;renderAll();MUSIC.begin();log('Game resumed.');loop()};
+  $('#start').onclick=async()=>{if(!$('#age').checked){toast('Tick the 18+ box first');return}goFull();lockLand();await rotateGate();
    try{LS.setItem('ksbg-names',JSON.stringify(names));LS.setItem('ksbg-chars',JSON.stringify(chars))}catch(e){}
    start(names.map((n,i)=>n.trim()||'Player '+(i+1)),$('#drink').checked,chars)}};
  draw();
@@ -4590,7 +4632,7 @@ async function loop(){
  SFX.win();confetti(220);setTimeout(()=>confetti(160),900);openPop(`<h2 class="o3d">${esc(G.winner.n)} wins!</h2><p>${G.winner.f} fingers deep with ${money(G.winner.cash)} left. Legend.</p>${beer(Math.min(12,G.winner.f))}<button class="go" id="again">Play again</button>`,pcImg(G.winner));
  $('#again').onclick=()=>setup();
 }
-setup();
+welcome();
 }
 
 
