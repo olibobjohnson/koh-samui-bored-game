@@ -208,6 +208,53 @@ button.go{background:linear-gradient(135deg,#ffcf4a,#ff8a1c);color:#fff;text-sha
 .tf .tfm .how{font:800 clamp(13px,3.6vh,18px) Nunito;color:#fff;max-width:36vw;background:#0008;border-radius:14px;padding:6px 10px}
 .tf .tfm button{pointer-events:auto}
 .tf .tfm .big{font:400 clamp(30px,11vh,64px) "Luckiest Guy";color:#ffd400;text-shadow:0 4px 0 #3a1c0b;animation:tfPulse .4s infinite alternate}
+/* ===== mini-games ===== */
+.mg{position:fixed;inset:0;z-index:90;display:grid;grid-template-rows:auto 1fr;background:#0b0602d9;backdrop-filter:blur(3px);touch-action:none;user-select:none;-webkit-user-select:none;animation:tfIn .3s ease-out;padding:8px;gap:6px}
+.mg .mghd{display:flex;align-items:center;gap:12px;justify-content:center;position:relative}
+.mg .mghd b{font:400 clamp(20px,7vh,36px) "Luckiest Guy";color:#ffd400;text-shadow:0 3px 0 #7a3a0c;letter-spacing:.5px}
+.mg .mghd span{font:800 clamp(13px,3.6vh,18px) Nunito;background:var(--c,#3a1c0b);color:#fff;border-radius:999px;padding:3px 12px;border:2px solid #fff}
+.mg .mgt{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:400 clamp(24px,8vh,40px) "Luckiest Guy";color:#fff;text-shadow:0 3px 0 #e8202a;min-width:1.4em;text-align:center}
+.mg .mgst{position:relative;border:4px solid #ffd400;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 60%,#2fb8e655,#0b3a4a 80%);touch-action:none}
+.mg .mgov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;z-index:5;text-align:center;background:#0009;padding:10px}
+.mg .mgov .how{font:800 clamp(14px,4vh,20px) Nunito;color:#fff;max-width:min(560px,80vw);margin:0}
+.mg .mgov .cd{font:400 clamp(50px,20vh,110px) "Luckiest Guy";color:#fff;text-shadow:0 4px 0 #e8202a,0 0 24px #ff9c1a}
+.mg .mgov .res{font:400 clamp(30px,12vh,64px) "Luckiest Guy";color:#ffd400;text-shadow:0 4px 0 #3a1c0b;animation:tfPulse .4s infinite alternate}
+.mg .mgov .sub{font:400 clamp(18px,6vh,30px) "Luckiest Guy";color:#fff;background:#3a1c0b;border:3px solid #ffd400;border-radius:16px;padding:4px 16px}
+.mg .ent{position:absolute;transform:translate(-50%,-50%);font-size:clamp(30px,11vh,56px);line-height:1;pointer-events:none;will-change:left,top}
+.mg .ent img{height:clamp(40px,14vh,70px);width:auto;filter:drop-shadow(0 0 8px var(--c,#ffd400))}
+.mg .lane{position:absolute;left:0;right:0;height:0;border-top:3px dashed #ffffff55}
+.mg .mgst.ended>:not(.mgov){opacity:.2}.mg .mgst.ended .big{display:none}
+.mg .flash{animation:mgFlash .3s}
+@keyframes mgFlash{50%{background:#e8202a88}}
+.mg .big{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;pointer-events:none}
+.mg .big .e{font-size:clamp(70px,32vh,170px);line-height:1;transition:transform .15s}
+.mg .big .l{font:400 clamp(22px,8vh,44px) "Luckiest Guy";color:#fff;text-shadow:0 3px 0 #3a1c0b}
+.mg .pin{font:400 clamp(40px,18vh,90px) "Luckiest Guy";color:#2fd05a;letter-spacing:.3em;background:#062;border-radius:14px;padding:4px 18px;text-shadow:0 0 12px #2fd05a}
+.mg .keys{display:grid;grid-template-columns:repeat(5,clamp(44px,13vh,70px));gap:8px}
+.mg .keys button{font:400 clamp(22px,7vh,34px) "Luckiest Guy";border-radius:12px;border:3px solid #fff;background:#3a1c0b;color:#fff;aspect-ratio:1.3}
+.mg .keys button:active{background:#ff9c1a}
+.mg .atm{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px}
+.mg .dots{font:400 clamp(30px,10vh,50px) "Luckiest Guy";color:#ffd400;letter-spacing:.4em;min-height:1.2em}
+.mg svg.full{position:absolute;inset:0;width:100%;height:100%}
+.mg .meter{position:absolute;left:8%;right:8%;bottom:8%;height:clamp(16px,6vh,30px);border:3px solid #fff;border-radius:999px;background:#3a1c0b;overflow:hidden}
+.mg .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9c1a,#ffd400,#2fd05a)}
+.mg .wheel{position:absolute;left:50%;top:50%;width:min(80vh,70vw);aspect-ratio:1;transform:translate(-50%,-48%)}
+.mg .wheel svg{width:100%;height:100%;transition:transform 3.6s cubic-bezier(.12,.75,.15,1)}
+.mg .ptr{position:absolute;left:50%;top:2%;transform:translateX(-50%);font-size:clamp(26px,8vh,44px);z-index:2;filter:drop-shadow(0 2px 0 #3a1c0b)}
+.mg .zone{position:absolute;top:0;bottom:0;display:grid;place-content:center;justify-items:center;gap:6px;border-right:3px solid #fff3;background:color-mix(in srgb,var(--c) 35%,transparent)}
+.mg .zone b{font:400 clamp(16px,5vh,28px) "Luckiest Guy";color:#fff;text-shadow:0 2px 0 #3a1c0b}
+.mg .zone img{height:clamp(40px,16vh,90px);width:auto}
+.mg .zone.out{filter:grayscale(1) brightness(.5)}
+.mg .zone.win{background:color-mix(in srgb,var(--c) 75%,#fff);}
+.mg .hl{display:flex;gap:14px}
+.mg .hl button{font:400 clamp(20px,7vh,34px) "Luckiest Guy";padding:8px 20px;border-radius:16px;border:3px solid #fff;color:#fff;background:#2f6fe6}
+.mg .hl button+button{background:#e8202a}
+.mg .glass{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:86%;aspect-ratio:.62}
+.mg .ring2{position:absolute;inset:0;margin:auto;width:min(84vh,60vw);aspect-ratio:1}
+.mg .ring2 .nm{position:absolute;transform:translate(-50%,-50%);font:400 clamp(14px,4.5vh,24px) "Luckiest Guy";color:#fff;background:var(--c);border:2px solid #fff;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.mg .ring2 .nm.on{transform:translate(-50%,-50%) scale(1.3);box-shadow:0 0 20px #ffd400}
+.mg .bottle{position:absolute;left:50%;top:50%;width:22%;transform:translate(-50%,-50%);transition:transform 3.4s cubic-bezier(.12,.75,.15,1)}
+.mg .passbtn{font:400 clamp(22px,8vh,40px) "Luckiest Guy";padding:10px 26px;border-radius:20px;border:4px solid #fff;background:#e8202a;color:#fff;box-shadow:0 6px 0 #7a0c0c}
 .fight{display:grid;gap:8px;justify-items:center;width:100%}
 .fight h2{font-size:clamp(30px,8vh,54px)}
 .fight .score{font:800 clamp(14px,2.4vw,19px) Nunito;background:#3a1c0b;color:#ffd469;border-radius:999px;padding:4px 14px}
@@ -4228,7 +4275,7 @@ three/build/three.module.js:
 */
 </script>
 <script>
-const BUILD='1796657379';
+const BUILD='1796658948';
 /* when served from a website, check for a newer version and reload so nobody gets a stale cached copy */
 (function(){if(!/^https?:$/.test(location.protocol)||!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&!sessionStorage.getItem('ksbg-r'+m[1])){sessionStorage.setItem('ksbg-r'+m[1],'1');location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})})();
 var LS=(function(){try{var k='__ksbg';window.localStorage.setItem(k,'1');window.localStorage.removeItem(k);return window.localStorage}catch(e){var m={};return{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
@@ -4383,7 +4430,7 @@ const RULES={
   atmLandPer:100,           // land exactly on the ATM: roll and take out this many x the roll
   helmetFine:500, policeFine:1000, hospitalFee:500, tukTukFare:500,
   miniMartLoss:2, taxiOver:7,     // moves longer than this ride the songthaew
-  boxingRounds:3,boxingSecs:10,boxingTapDamage:2.5, boxingBets:[200,500,1000], freeFlowCost:500, cheapBarPrice:50, touristTip:500, flatTyre:500
+  boxingRounds:3,helmetWindow:800,chaseGap:720,coconutsNeeded:5,pourSpeed:40,pourTolerance:5,sawTaps:30,hlPrize:500,qGameChance:.5,boxingSecs:10,boxingTapDamage:2.5, boxingBets:[200,500,1000], freeFlowCost:500, cheapBarPrice:50, touristTip:500, flatTyre:500
 };
 const PIECES=[['ele','Elephant'],['tiger','Tiger'],['dragon','Dragon'],['ganesh','Ganesh'],['pene','Lucky charm'],['pene2','Lucky man']];
 const COLORS=['#ff4d2e','#2f7bff','#2fd05a','#ffd400','#c04dff','#ff6fc1'];
@@ -4397,7 +4444,7 @@ const SQ=[
 ].map((s,i)=>({...s,i}));
 const N=SQ.length,JAIL=34,HOSP=20,TOUR=k=>SQ.find(s=>s.t==='tour'&&s.k===k).i,BAR=n=>SQ.find(s=>s.n===n).i;
 const ICON={atm:'ATM',police:'Police station',hosp:'Hospital',jail:'Jail',q:'?'};
-const INFO={atm:`Pass it: collect ${RULES.atmPass}. Land on it: roll and take out that many ${RULES.atmLandPer}s.`,bar:`Roll for your drink: 1-2 = 1 finger, 3-4 = 2, 5-6 = 3. ${RULES.fingerPrice} a finger.`,q:'Pick up a ? card.',helmet:`Roll: even = ${RULES.helmetFine} fine, odd = free pass.`,ws:'Buy one get one free: roll for your drink as usual, but only pay for half.',tour:"Somchai's Island Tours: roll to see which attraction he takes you to.",mm:`Cheap drinks! Roll for fingers and pay half price: ${RULES.fingerPrice/2} a finger.`,box:`Pick a player and bet. Then it's a tap race: each tap on your side of the screen is a punch. Knock them out or have more health after ${RULES.boxingSecs} seconds. Winner takes the bet.`,police:`Roll the die: 1-2 straight to jail, 3-4 pay a ${RULES.policeFine} fine, 5-6 free pass.`,beach:"Beach day. Chill and miss a go.",hosp:`Pay the ${RULES.hospitalFee} hospital fee. It goes in the PBank pot.`,pbank:'Collect everything in the PBank pot!',jail:'Just passing through. Sent here? Lose half your fingers and cash.'};
+const INFO={atm:`Pass it: collect ${RULES.atmPass}. Land on it: roll and take out that many ${RULES.atmLandPer}s.`,bar:`Roll for your drink: 1-2 = 1 finger, 3-4 = 2, 5-6 = 3. ${RULES.fingerPrice} a finger. Mini-game: pour it to the line and it's free.`,q:'Pick up a ? card, or play a party game.',helmet:`Roll: even = ${RULES.helmetFine} fine, odd = free pass.`,ws:'Buy one get one free: roll for your drink as usual, but only pay for half.',tour:"Somchai's Island Tours: roll to see which attraction he takes you to.",mm:`Cheap drinks! Roll for fingers and pay half price: ${RULES.fingerPrice/2} a finger.`,box:`Pick a player and bet. Then it's a tap race: each tap on your side of the screen is a punch. Knock them out or have more health after ${RULES.boxingSecs} seconds. Winner takes the bet.`,police:`Roll the die: 1-2 straight to jail, 3-4 pay a ${RULES.policeFine} fine, 5-6 free pass.`,beach:"Beach day. Chill and miss a go.",hosp:`Pay the ${RULES.hospitalFee} hospital fee. It goes in the PBank pot.`,pbank:'Collect everything in the PBank pot!',jail:'Just passing through. Sent here? Lose half your fingers and cash.'};
 /* landscape grid like the mat: ATM bottom-right, left along the bottom, up the left, right along the top, down the right */
 function pos(i){if(i===0)return[15,7];if(i<14)return[15-i,7];if(i===14)return[1,7];if(i<20)return[1,7-(i-14)];if(i===20)return[1,1];if(i<34)return[i-19,1];if(i===34)return[15,1];return[15,i-33]}
 /* ======= ? CARDS (from OLi's card files) ======= */
@@ -4455,7 +4502,7 @@ function setup(){document.body.classList.add('athome');
   ${saved?`<button class="go" id="resume">Carry on saved game</button>`:''}
   <div class="plist n${names.length}">${names.map((n,i)=>`<div class="prow" style="--c:${COLORS[i]}"><button class="chr" data-c="${i}" style="--c:${COLORS[i]}" aria-label="Change ${esc(n)}'s character">${img(chars[i])}<small>change</small></button><input type="text" data-i="${i}" value="${esc(n)}" maxlength="14" aria-label="Player ${i+1} name" enterkeyhint="done"></div>`).join('')}</div>
   <div class="pctl"><button id="rem" ${names.length<=2?'disabled':''} aria-label="Remove a player">−</button><span>${names.length} players</span><button id="add" ${names.length>=6?'disabled':''} aria-label="Add a player">+</button></div>
-  <div class="opts"><label class="pill"><input type="checkbox" id="drink" checked><span>🍺 Drinking mode</span></label><label class="pill"><input type="checkbox" id="age"><span>🔞 We're all 18+</span></label></div>
+  <div class="opts"><label class="pill"><input type="checkbox" id="drink" checked><span>🍺 Drinking mode</span></label><label class="pill"><input type="checkbox" id="mini" checked><span>🎮 Mini-games</span></label><label class="pill"><input type="checkbox" id="age"><span>🔞 We're all 18+</span></label></div>
   <button class="${saved?'':'go'} startbtn" id="start">Let's play!</button></div>`;
   app.querySelectorAll('input[data-i]').forEach(el=>el.oninput=()=>names[+el.dataset.i]=el.value);
   $('#add').onclick=()=>{names.push('Player '+(names.length+1));fixChars();draw()};
@@ -4466,12 +4513,12 @@ function setup(){document.body.classList.add('athome');
   if(saved)$('#resume').onclick=async()=>{goFull();lockLand();await rotateGate();G=saved;renderAll();MUSIC.begin();log('Game resumed.');loop()};
   $('#start').onclick=async()=>{if(!$('#age').checked){toast('Tick the 18+ box first');return}goFull();lockLand();await rotateGate();
    try{LS.setItem('ksbg-names',JSON.stringify(names));LS.setItem('ksbg-chars',JSON.stringify(chars))}catch(e){}
-   start(names.map((n,i)=>n.trim()||'Player '+(i+1)),$('#drink').checked,chars)}};
+   start(names.map((n,i)=>n.trim()||'Player '+(i+1)),$('#drink').checked,chars,$('#mini').checked)}};
  draw();
 }
-function start(names,drinkMode,chars=[]){
+function start(names,drinkMode,chars=[],minis=true){
  G={ps:names.map((n,i)=>({id:i,n,pc:chars[i]||PIECES[i][0],c:COLORS[i],pos:0,cash:RULES.startCash,f:RULES.startDrinks,skip:0,resident:0,helmet:0})),
-  turn:Math.random()*names.length|0,pot:0,tuk:SQ.findIndex(s=>s.n==='Chaweng Beach'),log:[],drinkMode,winner:null,deck:shuffle(CARDS.map((_,i)=>i))};
+  turn:Math.random()*names.length|0,pot:0,tuk:SQ.findIndex(s=>s.n==='Chaweng Beach'),log:[],drinkMode,minis,winner:null,deck:shuffle(CARDS.map((_,i)=>i))};
  renderAll();log(`${cur().n} goes first.`);MUSIC.begin();loop();
 }
 /* ======= RENDER ======= */
@@ -4604,6 +4651,7 @@ async function bar(p,s,mod){
  if(mod==='flow'&&p.cash<RULES.freeFlowCost){await say('Skint!',`Free flow costs ${RULES.freeFlowCost} and you can't afford it.`,A);return}
  const r=await roll(mod==='flow'?`Free flow at ${s.n}!`:s.n,DRINKS,A,p.n),f=fingersFor(r);
  if(mod==='flow'){pay(p,RULES.freeFlowCost);gain(p,f,'free flow');return drinkPop(p,f,'Free flow!',`You rolled ${r}. Paid ${money(RULES.freeFlowCost)}.`,s.a)}
+ if(!mod&&MINI()&&await pourGame(p,f)){gain(p,f,s.n+' perfect pour');return drinkPop(p,f,'Perfect pour!',`You rolled ${r}. On the house!`,s.a)}
  const price=RULES.fingerPrice*(mod==='double'?2:mod==='half'?.5:1);
  if(!mod&&p.resident){p.resident=0;log(`${p.n} used the resident card`)}
  const payFor=bogof?Math.ceil(f/2):f,afford=Math.min(payFor,Math.floor(p.cash/price));
@@ -4625,8 +4673,170 @@ async function card(p){
   case'mate':gain(p,1,"mate's bar");await drinkPop(p,1,"Mate's bar!",'On the house.');break;
  }
 }
-async function jail(p){const lf=Math.floor(p.f/2),lc=Math.floor(p.cash/2);await jump(p,JAIL);lose(p,lf,'jail');p.cash-=lc;log(`${p.n} went to jail and lost ${money(lc)}`);
- await say('JAIL!',`${p.n} loses ${lf} fingers and ${money(lc)}.${G.drinkMode?' Finish your drink!':''}`,pcImg(p))}
+async function jail(p){const lf=Math.floor(p.f/2);await jump(p,JAIL);const out=MINI()&&await sawGame(p),lc=out?0:Math.floor(p.cash/2);lose(p,lf,'jail');p.cash-=lc;renderSide();log(`${p.n} went to jail and lost ${money(lc)}${out?' (escaped)':''}`);
+ await say(out?'Jailbreak!':'JAIL!',`${p.n} loses ${lf} fingers${out?' but escapes with all their cash':` and ${money(lc)}`}.${G.drinkMode?' Finish your drink!':''}`,pcImg(p))}
+/* ======= MINI-GAMES: shared full-screen frame ======= */
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+const MINI=()=>G&&G.minis!==false;
+function mg({title,p,how,go='Ready? GO',count=true,play}){return new Promise(res=>{
+ const el=document.createElement('div');el.className='mg';if(p)el.style.setProperty('--c',p.c);
+ el.innerHTML=`<div class="mghd"><b>${esc(title)}</b>${p?`<span>${esc(p.n)}</span>`:''}<i class="mgt"></i></div><div class="mgst"><div class="mgov"><p class="how">${how}</p><button class="go ready">${esc(go)}</button></div></div>`;
+ document.body.appendChild(el);const st=el.querySelector('.mgst'),T=el.querySelector('.mgt');let ivs=[];
+ const c={el,st,p,done:false,
+  clock(secs,hidden){return new Promise(r=>{let left=secs;if(!hidden)T.textContent=left;const iv=setInterval(()=>{left--;if(!hidden)T.textContent=Math.max(0,left);if(left<=0){clearInterval(iv);r()}},1000);ivs.push(iv)})},
+  ent(html,cls=''){const d=document.createElement('div');d.className='ent '+cls;d.innerHTML=html;st.appendChild(d);return d}};
+ el.querySelector('.ready').onclick=async e=>{e.stopPropagation();SFX.unlock();SFX.click();const ov=el.querySelector('.mgov');
+  if(count){ov.innerHTML='<div class="cd"></div>';const cd=ov.firstChild;for(const n of['3','2','1']){cd.textContent=n;SFX.click();await nap(550)}cd.textContent='GO!';SFX.cheers();await nap(300)}
+  ov.remove();el.classList.add('live');
+  let r;try{r=await play(c)}catch(err){console.error(err);r={ok:false,res:'Oops',val:null}}
+  c.done=true;ivs.forEach(clearInterval);el.classList.remove('live');st.onpointerdown=st.onpointermove=null;
+  if(r.ok)SFX.win();else SFX.bad();if(r.ok)confetti(60);
+  st.classList.add('ended');st.insertAdjacentHTML('beforeend',`<div class="mgov"><div class="res">${esc(r.res)}</div>${r.sub?`<div class="sub">${esc(r.sub)}</div>`:''}</div>`);
+  await nap(2000);el.remove();res(r.val)}})}
+const local=(st,e)=>{const R=st.getBoundingClientRect();return[e.clientX-R.left,e.clientY-R.top,R.width,R.height]};
+
+/* ATM: remember the PIN */
+const pinGame=p=>mg({title:'ATM PIN',p,how:'A 4-digit PIN flashes up for 2 seconds. Remember it and type it in. Get it right and your withdrawal is doubled!',play:async c=>{
+ const pin=[...Array(4)].map(()=>Math.random()*10|0).join('');
+ c.st.insertAdjacentHTML('beforeend',`<div class="atm"><div class="pin">${pin}</div></div>`);const box=c.st.querySelector('.atm');
+ await nap(2000);if(!box.isConnected)return{};
+ box.innerHTML=`<div class="dots">····</div><div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-d="${d}">${d}</button>`).join('')}</div>`;
+ const dots=box.querySelector('.dots');let got='';
+ const done=new Promise(r=>box.querySelectorAll('button').forEach(b=>b.onpointerdown=e=>{e.preventDefault();if(got.length>=4)return;got+=b.dataset.d;SFX.click();dots.textContent='•'.repeat(got.length)+'·'.repeat(4-got.length);if(got.length===4)r()}));
+ await Promise.race([done,c.clock(8)]);const ok=got===pin;
+ return{ok,res:ok?'PIN correct!':got.length<4?'Too slow!':'Wrong PIN!',sub:ok?'Double cash!':`It was ${pin}`,val:ok}}});
+
+/* Helmet check: tap the moment the cop looks away */
+const helmetGame=p=>mg({title:'Helmet check!',p,how:"No helmet! The cop is watching you. Tap the screen the moment he LOOKS AWAY to sneak past. Tap too early or too late and you're fined.",play:async c=>{
+ c.st.insertAdjacentHTML('beforeend','<div class="big"><div class="e">👮</div><div class="l">Watching you…</div></div>');
+ const E=c.st.querySelector('.big .e'),L=c.st.querySelector('.big .l');let state='watch',result=null;
+ const tap=new Promise(r=>{c.st.onpointerdown=e=>{e.preventDefault();if(result)return;result=state==='away'?'ok':state==='watch'?'early':'slow';r()}});
+ const turn=(async()=>{await nap(1300+Math.random()*2600);if(result)return;state='away';E.textContent='🙈';L.textContent='GO NOW!';SFX.honk();c.st.classList.add('flash');await nap(RULES.helmetWindow);if(!result){state='back';result='slow';E.textContent='👮';L.textContent='Caught you!'}})();
+ await Promise.race([tap,turn]);await nap(10);
+ const ok=result==='ok';return{ok,res:ok?'Sneaked past!':'Busted!',sub:ok?'Free pass':result==='early'?'He saw you move!':'Too slow!',val:ok}}});
+
+/* lane runner used by the police chase and Walking Street */
+function runner(c,o){return new Promise(res=>{
+ const st=c.st,[,,W,H]=local(st,{clientX:0,clientY:0}),ly=[.2,.5,.8].map(f=>f*H),px=W*.12;
+ st.insertAdjacentHTML('beforeend',[.35,.65].map(f=>`<div class="lane" style="top:${f*H}px"></div>`).join(''));
+ const me=c.ent(o.me);me.style.setProperty('--c',c.p.c);let lane=1;const place=()=>{me.style.left=px+'px';me.style.top=ly[lane]+'px'};place();
+ st.onpointerdown=e=>{e.preventDefault();const y=local(st,e)[1];lane=Math.max(0,Math.min(2,lane+(y<ly[lane]?-1:1)));SFX.hop(2);place()};
+ let obs=[],hits=0,last=performance.now(),t=0,nextAt=500,done=false;const end=v=>{if(done)return;done=true;res(v)};
+ c.clock(o.secs).then(()=>end({hits,safe:o.stopOnHit?true:hits===0}));
+ (function f(now){if(done||c.done)return;const dt=Math.min(50,now-last);last=now;t+=dt;
+  if(t>nextAt){nextAt=t+o.gap*(.75+Math.random()*.5);const d=c.ent(o.enemy());obs.push({d,L:Math.random()*3|0,x:W+50})}
+  for(const ob of obs){ob.x-=W/o.cross*dt;ob.d.style.left=ob.x+'px';ob.d.style.top=ly[ob.L]+'px';
+   if(!ob.hit&&ob.L===lane&&Math.abs(ob.x-px)<Math.max(30,Math.min(W*.06,48))){ob.hit=1;hits++;SFX.bad();ob.d.style.opacity=.35;st.classList.remove('flash');void st.offsetWidth;st.classList.add('flash');if(navigator.vibrate)try{navigator.vibrate(60)}catch(_){}if(o.stopOnHit)return end({hits,safe:false})}
+   if(ob.x<-80&&ob.d.isConnected)ob.d.remove()}
+  requestAnimationFrame(f)})(last)})}
+const chaseGame=p=>mg({title:'Run for it!',p,how:'The cops are after you! Tap above or below your bike to switch lanes and dodge the police cars for 6 seconds. Get hit and you go to jail.',play:async c=>{
+ const r=await runner(c,{me:`${img(p.pc)}<div style="font-size:.6em;margin-top:-10px">🛵</div>`,enemy:()=>'🚓',gap:RULES.chaseGap,cross:1500,secs:6,stopOnHit:true});
+ return{ok:r.safe,res:r.safe?'You got away!':'Caught!',sub:r.safe?'Free pass':'Off to jail',val:r.safe}}});
+const touts=['🕺','💃','🙋‍♂️','🙋‍♀️','👯','🤳','🧔'];
+const dodgeGame=p=>mg({title:'Walking Street!',p,how:'Push through the crowd! Tap above or below you to switch lanes and dodge the touts for 7 seconds. Every one you bump into is a sip.',play:async c=>{
+ const r=await runner(c,{me:img(p.pc),enemy:()=>touts[Math.random()*touts.length|0],gap:520,cross:1700,secs:7});
+ return{ok:!r.hits,res:r.hits?`${r.hits} bump${r.hits>1?'s':''}!`:'Clean run!',sub:r.hits?(G.drinkMode?`${r.hits} sip${r.hits>1?'s':''}`:'Watch where you walk'):'No sips',val:r.hits}}});
+
+/* Hospital: steady hand */
+const steadyGame=p=>mg({title:'Steady hand',p,how:'Put your finger on the pill at START and drag it along the path to END without touching the sides. Do it in 10 seconds and your hospital bill is halved.',play:async c=>{
+ const D='M40 110 C110 10 170 210 240 110 S370 10 430 110 S520 200 560 110';
+ c.st.insertAdjacentHTML('beforeend',`<svg class="full" viewBox="0 0 600 220"><path d="${D}" fill="none" stroke="#e8202a" stroke-width="60" stroke-linecap="round"/><path id="hpth" d="${D}" fill="none" stroke="#fff4e0" stroke-width="52" stroke-linecap="round"/><path d="${D}" fill="none" stroke="#ff9c1a" stroke-width="2" stroke-dasharray="6 8"/><text x="40" y="58" text-anchor="middle" font-family="Luckiest Guy" font-size="18" fill="#2fd05a">START</text><text x="560" y="58" text-anchor="middle" font-family="Luckiest Guy" font-size="18" fill="#ffd400">END</text><text id="pill" font-size="34" text-anchor="middle" dominant-baseline="central">💊</text></svg>`);
+ const svg=c.st.querySelector('svg'),path=svg.querySelector('#hpth'),Lt=path.getTotalLength(),NS=300,S=[...Array(NS+1)].map((_,i)=>path.getPointAtLength(Lt*i/NS));
+ const pill=svg.querySelector('#pill');let idx=0,hold=false,fail=false,fin;const done=new Promise(r=>fin=r);
+ const put=q=>{pill.setAttribute('x',q.x);pill.setAttribute('y',q.y)};put(S[0]);
+ const toS=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+ c.st.onpointerdown=e=>{e.preventDefault();const q=toS(e);if(Math.hypot(q.x-S[idx].x,q.y-S[idx].y)<40){hold=true;try{c.st.setPointerCapture(e.pointerId)}catch(_){}}};
+ c.st.onpointermove=e=>{if(!hold||fail)return;const q=toS(e);let best=1e9,bi=idx;for(let i=Math.max(0,idx-15);i<=Math.min(NS,idx+60);i++){const d=Math.hypot(q.x-S[i].x,q.y-S[i].y);if(d<best){best=d;bi=i}}
+  if(best>26){fail=true;put(q);return fin()}idx=Math.max(idx,bi);put(q);if(idx>=NS-4)fin()};
+ c.st.onpointerup=c.st.onpointercancel=()=>{hold=false};
+ await Promise.race([done,c.clock(10)]);const ok=!fail&&idx>=NS-4;
+ return{ok,res:ok?'Steady!':fail?'Ouch!':'Too slow!',sub:ok?'Bill halved':fail?'You touched the side':'Full price',val:ok}}});
+
+/* Beach: coconut catch */
+const coconutGame=p=>mg({title:'Coconut catch!',p,how:`Drag the basket left and right and catch ${RULES.coconutsNeeded} coconuts in 10 seconds. Do it and you don't miss a go on the beach!`,play:async c=>{
+ const st=c.st,[,,W,H]=local(st,{clientX:0,clientY:0});let bx=W/2,caught=0;
+ st.insertAdjacentHTML('beforeend',`<div class="big" style="place-content:start center;padding-top:6px"><div class="l" id="cc">0 / ${RULES.coconutsNeeded}</div></div><div style="position:absolute;left:0;right:0;bottom:0;height:12%;background:#f5d58a"></div>`);
+ const cc=st.querySelector('#cc'),bk=c.ent('🧺');bk.style.top=H*.84+'px';const pb=()=>bk.style.left=bx+'px';pb();
+ st.onpointerdown=st.onpointermove=e=>{e.preventDefault();bx=Math.max(30,Math.min(W-30,local(st,e)[0]));pb()};
+ let fin;const done=new Promise(r=>fin=r),nuts=[];let last=performance.now(),t=0,nextAt=200;
+ (function f(now){if(c.done)return;const dt=Math.min(50,now-last);last=now;t+=dt;
+  if(t>nextAt){nextAt=t+560+Math.random()*260;nuts.push({d:c.ent('🥥'),x:W*(.07+Math.random()*.86),y:-30})}
+  for(const n of nuts){if(n.gone)continue;n.y+=H/1900*dt;n.d.style.left=n.x+'px';n.d.style.top=n.y+'px';
+   if(n.y>H*.76&&n.y<H*.9&&Math.abs(n.x-bx)<Math.max(44,W*.07)){n.gone=1;n.d.remove();caught++;cc.textContent=`${caught} / ${RULES.coconutsNeeded}`;SFX.coin();if(caught>=RULES.coconutsNeeded)return fin()}
+   else if(n.y>H+30){n.gone=1;n.d.remove()}}
+  requestAnimationFrame(f)})(last);
+ await Promise.race([done,c.clock(10)]);const ok=caught>=RULES.coconutsNeeded;
+ return{ok,res:ok?'Coconut king!':`${caught} caught`,sub:ok?"You don't miss a go":'Chill and miss a go',val:ok}}});
+
+/* Island tours: spin the wheel */
+const WCOL=['#e8202a','#ff9c1a','#ffd400','#2fd05a','#2fb8e6','#a855f7'];
+const wheelGame=p=>mg({title:"Somchai's wheel",p,count:false,go:'Spin the wheel!',how:"Somchai spins the wheel to pick which attraction he takes you to.",play:async c=>{
+ const D=[1,2,3,4,5,6].map(k=>SQ[TOUR(k)]),r=1+(Math.random()*6|0),seg=(i)=>{const a0=(i*60-90)*Math.PI/180,a1=((i+1)*60-90)*Math.PI/180;return`M150 150 L${150+140*Math.cos(a0)} ${150+140*Math.sin(a0)} A140 140 0 0 1 ${150+140*Math.cos(a1)} ${150+140*Math.sin(a1)}Z`};
+ c.st.insertAdjacentHTML('beforeend',`<div class="wheel"><div class="ptr">🔻</div><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="146" fill="#3a1c0b"/>${D.map((d,i)=>`<path d="${seg(i)}" fill="${WCOL[i]}" stroke="#fff" stroke-width="3"/><text transform="rotate(${i*60+30} 150 150)" x="150" y="44" text-anchor="middle" font-family="Luckiest Guy" font-size="${d.n.length>14?11:13}" fill="#fff" stroke="#3a1c0b" stroke-width=".8">${esc(d.n)}</text>`).join('')}<circle cx="150" cy="150" r="22" fill="#ffd400" stroke="#3a1c0b" stroke-width="4"/></svg></div>`);
+ const w=c.st.querySelector('.wheel svg');await nap(60);const i=r-1;w.style.transform=`rotate(${360*5+360-(i*60+30)+(Math.random()*30-15)}deg)`;
+ let k=0;const tick=setInterval(()=>{if(k++<22)SFX.click();else clearInterval(tick)},160);await nap(3800);clearInterval(tick);
+ return{ok:true,res:D[i].n,sub:'Off we go!',val:r}}});
+
+/* Bars: pour the perfect pint */
+const pourGame=(p,f)=>mg({title:'Perfect pour',p,how:`Hold anywhere to pour your beer and let go when it hits the line. Nail it and your ${f} finger${f>1?'s are':' is'} on the house! Overflow and you pay.`,play:async c=>{
+ const line=55+Math.random()*28,y=l=>150-l*1.25;
+ c.st.insertAdjacentHTML('beforeend',`<svg class="glass" viewBox="0 0 100 160"><defs><clipPath id="gcl"><path d="M14 22 L22 150 L78 150 L86 22Z"/></clipPath></defs><path d="M14 22 L22 150 L78 150 L86 22Z" fill="#ffffff22"/><g clip-path="url(#gcl)"><rect id="beer" x="0" y="150" width="100" height="0" fill="#f6a91a"/><rect id="foam" x="0" y="150" width="100" height="0" fill="#fffbe9"/></g><path d="M14 22 L22 150 L78 150 L86 22" fill="none" stroke="#fff" stroke-width="3"/><line x1="6" x2="94" y1="${y(line)}" y2="${y(line)}" stroke="#e8202a" stroke-width="3" stroke-dasharray="6 4"/><text x="98" y="${y(line)+4}" font-family="Luckiest Guy" font-size="9" fill="#e8202a" text-anchor="end" dy="-6">LINE</text></svg>`);
+ const beer=c.st.querySelector('#beer'),foam=c.st.querySelector('#foam');let lv=0,pour=false,fin,held=false;const done=new Promise(r=>fin=r);
+ const draw=()=>{const fy=y(lv);beer.setAttribute('y',fy+4);beer.setAttribute('height',150-fy);foam.setAttribute('y',fy);foam.setAttribute('height',lv>1?5:0)};
+ c.st.onpointerdown=e=>{e.preventDefault();if(held)return;held=pour=true;SFX.glug(1)};
+ c.st.onpointerup=c.st.onpointercancel=()=>{if(pour){pour=false;fin()}};
+ let last=performance.now();(function f(now){if(c.done)return;const dt=Math.min(50,now-last);last=now;if(pour){lv+=RULES.pourSpeed*dt/1000;if(lv>=104){lv=104;pour=false;draw();return fin()}draw()}requestAnimationFrame(f)})(last);
+ await Promise.race([done,c.clock(8)]);pour=false;const off=Math.abs(lv-line),ok=held&&off<=RULES.pourTolerance;
+ return{ok,res:ok?'Perfect pour!':lv>=100?'Overflow!':!held?'Too slow!':lv<line?'Short pour!':'Too much!',sub:ok?'On the house!':'Pay as normal',val:ok}}});
+
+/* Jail: saw through the bars */
+const sawGame=p=>mg({title:'Jailbreak!',p,how:`Tap as fast as you can to saw through the bars: ${RULES.sawTaps} taps in 6 seconds. Escape and you keep your cash.`,play:async c=>{
+ c.st.insertAdjacentHTML('beforeend',`<div class="big"><div class="e" style="position:relative">${img(p.pc)}</div></div><svg class="full" viewBox="0 0 300 150" preserveAspectRatio="none" id="bars">${[...Array(7)].map((_,i)=>`<rect x="${30+i*40}" y="0" width="9" height="150" rx="3" fill="#9aa3ad" stroke="#374151" stroke-width="1.5"/>`).join('')}</svg><div class="meter"><i></i></div>`);
+ c.st.querySelector('.big img').style.height='min(46vh,220px)';
+ const m=c.st.querySelector('.meter i'),bars=c.st.querySelector('#bars');let n=0,fin;const done=new Promise(r=>fin=r);
+ c.st.onpointerdown=e=>{e.preventDefault();n++;SFX.clack(.5);const k=Math.min(1,n/RULES.sawTaps);m.style.width=k*100+'%';bars.style.transform=`translateY(${-k*100}%)`;bars.style.transition='transform .1s';if(n>=RULES.sawTaps)fin()};
+ await Promise.race([done,c.clock(6)]);const ok=n>=RULES.sawTaps;
+ return{ok,res:ok?'Escaped!':'Still locked up',sub:ok?'You keep your cash':`${n} / ${RULES.sawTaps} taps`,val:ok}}});
+
+/* ? squares: party games for everyone */
+const potatoGame=p=>mg({title:'Hot potato!',p,go:'Light the fuse',count:false,how:"Pass the phone round! Tap PASS and hand it to the next player. Nobody knows when it blows. Whoever's holding it when it goes BOOM drinks.",play:async c=>{
+ const ps=G.ps;let h=Math.max(0,G.ps.indexOf(p));
+ c.st.insertAdjacentHTML('beforeend',`<div class="big" style="pointer-events:auto"><div class="e">💣</div><div class="l" id="hpn"></div><button class="passbtn">PASS ➜</button></div>`);
+ const nm=c.st.querySelector('#hpn'),bt=c.st.querySelector('.passbtn'),E=c.st.querySelector('.big .e');
+ const show=()=>{nm.innerHTML=`<span style="color:${ps[h].c}">${esc(ps[h].n)}</span> has it!`;bt.textContent=`PASS to ${ps[(h+1)%ps.length].n} ➜`};show();
+ bt.onpointerdown=e=>{e.preventDefault();e.stopPropagation();h=(h+1)%ps.length;SFX.hop(2);show();E.style.transform=`rotate(${Math.random()*40-20}deg) scale(1.1)`;setTimeout(()=>E.style.transform='',120)};
+ const tick=setInterval(()=>SFX.click(),420);await c.clock(5+(Math.random()*7|0),true);clearInterval(tick);
+ E.textContent='💥';bt.remove();SFX.bad();return{ok:false,res:'BOOM!',sub:`${ps[h].n} drinks!`,val:ps[h]}}});
+const drawGame=p=>mg({title:'Quick draw!',p,count:false,go:'Thumbs ready',how:'Everyone put a thumb on the phone near your name. When it says SHOT! the first to tap wins and picks who drinks. Tap too early and you drink!',play:async c=>{
+ const ps=G.ps,n=ps.length;c.st.insertAdjacentHTML('beforeend',ps.map((q,i)=>`<div class="zone" data-i="${i}" style="--c:${q.c};left:${i*100/n}%;width:${100/n}%">${img(q.pc)}<b>${esc(q.n)}</b></div>`).join('')+'<div class="big" style="z-index:3"><div class="l" id="qd" style="font-size:clamp(28px,10vh,60px)">Wait for it…</div></div>');
+ const Z=[...c.st.querySelectorAll('.zone')],L=c.st.querySelector('#qd');let state='wait',out=null,fin;const done=new Promise(r=>fin=r);
+ c.st.onpointerdown=e=>{e.preventDefault();const z=e.target.closest('.zone');if(!z||out)return;const i=+z.dataset.i;if(state==='wait'){out={k:'early',q:ps[i]};z.classList.add('out');fin()}else if(state==='shot'){out={k:'win',q:ps[i]};z.classList.add('win');fin()}};
+ const go=(async()=>{await nap(1800+Math.random()*3200);if(out)return;state='shot';L.textContent='SHOT! 🥃';L.style.color='#ffd400';SFX.honk();c.st.classList.add('flash');await nap(4000);if(!out){out={k:'none',q:p};fin()}})();
+ await done;
+ return{ok:out.k==='win',res:out.k==='win'?`${out.q.n} wins!`:out.k==='early'?'Too early!':'Too slow!',sub:out.k==='win'?'Pick who drinks':out.k==='early'?`${out.q.n} drinks!`:`${p.n} drinks!`,val:out}}});
+const hlGame=p=>mg({title:'Higher or lower?',p,count:false,go:'Play',how:`The die shows a number. Will the next roll be higher or lower? Right: win ${money(RULES.hlPrize)}. Wrong (or the same): you drink.`,play:async c=>{
+ const a=2+(Math.random()*4|0);c.st.insertAdjacentHTML('beforeend',`<div class="atm"><div class="pin" id="hln" style="color:#fff;background:#3a1c0b;text-shadow:none;letter-spacing:0">${a}</div><div class="hl"><button data-h="1">⬆ Higher</button><button data-h="0">⬇ Lower</button></div></div>`);
+ const N=c.st.querySelector('#hln');const pick=await Promise.race([new Promise(r=>c.st.querySelectorAll('.hl button').forEach(b=>b.onpointerdown=e=>{e.preventDefault();r(b.dataset.h==='1')})),c.clock(8).then(()=>Math.random()<.5)]);
+ c.st.querySelector('.hl').innerHTML=`<b style="font:400 clamp(20px,7vh,34px) 'Luckiest Guy';color:#ffd400">${pick?'Higher':'Lower'} than ${a}…</b>`;
+ let b=1;for(let k=0;k<12;k++){b=1+(Math.random()*6|0);N.textContent=b;SFX.rattle();await nap(70+k*12)}SFX.clack();await nap(400);
+ const ok=pick?b>a:b<a;return{ok,res:ok?'Right!':'Wrong!',sub:ok?`+${money(RULES.hlPrize)}`:`${p.n} drinks!`,val:ok}}});
+const bottleGame=p=>mg({title:'Spin the bottle!',p,count:false,go:'Spin the bottle',how:'Spin the beer bottle. Whoever it points at drinks!',play:async c=>{
+ const ps=G.ps,n=ps.length,j=Math.random()*n|0;
+ c.st.insertAdjacentHTML('beforeend',`<div class="ring2">${ps.map((q,i)=>{const a=(i*360/n-90)*Math.PI/180;return`<div class="nm" style="--c:${q.c};left:${50+44*Math.cos(a)}%;top:${50+44*Math.sin(a)}%">${esc(q.n)}</div>`}).join('')}<svg class="bottle" viewBox="0 0 40 120"><rect x="15" y="2" width="10" height="10" rx="2" fill="#ffd400"/><path d="M15 12 h10 v18 q0 8 8 16 v66 q0 6 -6 6 h-14 q-6 0 -6 -6 v-66 q8 -8 8 -16z" fill="#2f8a3a" stroke="#fff" stroke-width="2"/><rect x="9" y="60" width="22" height="26" rx="3" fill="#fff4e0"/><text x="20" y="77" font-size="9" text-anchor="middle" font-family="Luckiest Guy" fill="#e8202a">BEER</text></svg></div>`);
+ const B=c.st.querySelector('.bottle');await nap(60);B.style.transform=`translate(-50%,-50%) rotate(${360*5+j*360/n+(Math.random()*.5-.25)*360/n}deg)`;
+ let k=0;const tick=setInterval(()=>{if(k++<20)SFX.click();else clearInterval(tick)},170);await nap(3600);clearInterval(tick);
+ c.st.querySelectorAll('.ring2 .nm')[j].classList.add('on');await nap(500);
+ return{ok:true,res:`${ps[j].n} drinks!`,sub:'Bottoms up',val:ps[j]}}});
+window.__MG={pinGame,helmetGame,chaseGame,dodgeGame,steadyGame,coconutGame,wheelGame,pourGame,sawGame,potatoGame,drawGame,hlGame,bottleGame};
+async function qGame(p){
+ const games=['potato','draw','hl','bottle'],g=games[Math.random()*games.length|0];
+ const drink=async(q,why)=>{gain(q,1,why);renderSide();await drinkPop(q,1,why,'')};
+ if(g==='potato'){const q=await potatoGame(p);log(`Hot potato blew up on ${q.n}`);return drink(q,'Hot potato!')}
+ if(g==='bottle'){const q=await bottleGame(p);log(`The bottle picked ${q.n}`);return drink(q,'Spin the bottle!')}
+ if(g==='hl'){const ok=await hlGame(p);if(ok){earn(p,RULES.hlPrize,'higher or lower');renderSide();return say('Nice call!',`${p.n} wins ${money(RULES.hlPrize)}.`,pcImg(p))}return drink(p,'Wrong call!')}
+ const r=await drawGame(p);
+ if(r.k==='win'){const others=G.ps.filter(q=>q!==r.q);const i=others.length===1?0:await choose('Quick draw!',`${r.q.n}, who drinks?`,others.map(q=>q.n),pcImg(r.q));return drink(others[i],'Quick draw!')}
+ return drink(r.q,r.k==='early'?'Too early!':'Too slow!')}
 /* ======= BOXING: tap race. Both players hammer their own half of the screen ======= */
 function tapFight(p,o,bet){return new Promise(res=>{
  const HP=100,DMG=RULES.boxingTapDamage,SECS=RULES.boxingSecs;const hp=[HP,HP];let live=false,over=false,timer=null;
@@ -4666,26 +4876,28 @@ async function boxing(p,s,A){
  SFX.win();confetti(140);
  return say(r.ko?'Knockout!':'Won on points!',`${win.n} takes ${money(x)} off ${lose_.n}.${G.drinkMode?` ${lose_.n}, take a sip for the pain.`:''}`,pcImg(win))}
 async function land(p,noTuk){
- const s=SQ[p.pos],A=artImg(s.a);UI.rule=s.t==='q'?null:INFO[s.t];
+ const s=SQ[p.pos],A=artImg(s.a);UI.rule=s.t==='q'||(MINI()&&['helmet','police','hosp','beach','tour'].includes(s.t))?null:INFO[s.t];
  if(!noTuk&&G.tuk===p.pos&&p.cash>=RULES.tukTukFare){
   const c=await choose('Tuk tuk!',`The tuk tuk is parked here. Ride anywhere on the island for ${RULES.tukTukFare}?`,['Stay here','Take the tuk tuk'],`<img class="pc" src="${ART.tuktuk}" alt="">`);
   if(c===1){pay(p,RULES.tukTukFare,'pot');const i=await pickSquare('Where to, boss?');G.tuk=i;log(`${p.n} took the tuk tuk to ${SQ[i].n}`);await jump(p,i);return land(p,true)}
  }
  switch(s.t){
   case'bar':return bar(p,s);
-  case'q':return card(p);
-  case'ws':return bar(p,s,'bogof');
+  case'q':return MINI()&&Math.random()<RULES.qGameChance?qGame(p):card(p);
+  case'ws':if(MINI()){const h=await dodgeGame(p);if(h)log(`${p.n} bumped into ${h} tout${h>1?'s':''}`)}return bar(p,s,'bogof');
   case'mm':return bar(p,s,'half');
   case'helmet':if(p.helmet){p.helmet=0;log(`${p.n} showed their helmet`);return say('Helmet check!','You flashed your helmet card. Free pass!',A)}
+   if(MINI()){const ok=await helmetGame(p);if(!ok){const x=pay(p,RULES.helmetFine,'pot');log(`${p.n} fined ${money(x)}`);return say('Busted!',`No helmet! Fined ${money(x)}, it goes in the PBank pot.`,A)}log(`${p.n} sneaked past the helmet check`);return say('Free pass!','You sneaked past the cop. On your way.',A)}
    {const r=await roll('Police helmet check!','Even = fine, odd = free pass',A,p.n);if(r%2===0){const x=pay(p,RULES.helmetFine,'pot');log(`${p.n} fined ${money(x)}`);return say('Busted!',`You rolled ${r}. Fined ${money(x)}, it goes in the PBank pot.`,A)}return say('Free pass!',`You rolled ${r}. On your way.`,A)}
-  case'police':{const r=await roll('Police station!','1-2 jail, 3-4 pay a fine, 5-6 free pass',pcImg(p),p.n);if(r<=2)return jail(p);if(r<=4){const x=pay(p,RULES.policeFine,'pot');log(`${p.n} paid ${money(x)} to the police`);return say('Pay the fine!',`You rolled ${r}. Pay ${money(x)} and carry on.`,pcImg(p))}return say('Free pass!',`You rolled ${r}. Lucky!`,pcImg(p))}
-  case'hosp':{const x=pay(p,RULES.hospitalFee,'pot');log(`${p.n} paid ${money(x)} at the hospital`);return say('Hospital!',`Pay ${money(x)} for your treatment.`,pcImg(p))}
-  case'beach':p.skip=1;log(`${p.n} is chilling on ${s.n}`);return say(`${s.n}!`,"It's a beach day. Chill and miss your next go.",A);
+  case'police':if(MINI()){const ok=await chaseGame(p);if(!ok)return jail(p);log(`${p.n} outran the police`);return say('Got away!','You lost the cops. Free pass!',pcImg(p))}
+  {const r=await roll('Police station!','1-2 jail, 3-4 pay a fine, 5-6 free pass',pcImg(p),p.n);if(r<=2)return jail(p);if(r<=4){const x=pay(p,RULES.policeFine,'pot');log(`${p.n} paid ${money(x)} to the police`);return say('Pay the fine!',`You rolled ${r}. Pay ${money(x)} and carry on.`,pcImg(p))}return say('Free pass!',`You rolled ${r}. Lucky!`,pcImg(p))}
+  case'hosp':{const half=MINI()&&await steadyGame(p);const x=pay(p,half?RULES.hospitalFee/2:RULES.hospitalFee,'pot');log(`${p.n} paid ${money(x)} at the hospital`);return say('Hospital!',`Pay ${money(x)} for your treatment.`,pcImg(p))}
+  case'beach':if(MINI()&&await coconutGame(p)){log(`${p.n} caught the coconuts at ${s.n}`);return say(`${s.n}!`,'Coconut king! Enjoy the beach, no missed go.',A)}p.skip=1;log(`${p.n} is chilling on ${s.n}`);return say(`${s.n}!`,"It's a beach day. Chill and miss your next go.",A);
   case'pbank':{const x=G.pot;p.cash+=x;G.pot=0;log(`${p.n} collected ${money(x)} from PBank`);return say(x?'Jackpot!':'Empty!',x?`${p.n} collects ${money(x)} from the PBank pot.`:'The PBank pot is empty. Unlucky!',A)}
-  case'tour':{const r=await roll("Somchai's Island Tours!",'Roll to see where he takes you',A,p.n);const d=SQ[TOUR(r)];await say('Off we go!',`Somchai takes you to ${d.n}!`,artImg(d.a));await goTo(p,d.i);return}
+  case'tour':{const r=MINI()?await wheelGame(p):await roll("Somchai's Island Tours!",'Roll to see where he takes you',A,p.n);const d=SQ[TOUR(r)];if(!MINI())await say('Off we go!',`Somchai takes you to ${d.n}!`,artImg(d.a));await goTo(p,d.i);return}
   case'box':return boxing(p,s,A);
   case'jail':return say('Just passing','Just passing through the jail.',pcImg(p));
-  case'atm':{const r=await roll('ATM!',`Roll to see how many ${RULES.atmLandPer}s you can take out`,pcImg(p),p.n);earn(p,r*RULES.atmLandPer,'ATM withdrawal');return say('Cash out!',`You took out ${money(r*RULES.atmLandPer)}.`,pcImg(p))}
+  case'atm':{const r=await roll('ATM!',`Roll to see how many ${RULES.atmLandPer}s you can take out`,pcImg(p),p.n);const dbl=MINI()&&await pinGame(p),amt=r*RULES.atmLandPer*(dbl?2:1);earn(p,amt,'ATM withdrawal');return say('Cash out!',`You took out ${money(amt)}.${dbl?' Doubled for the PIN!':''}`,pcImg(p))}
  }
 }
 /* ======= TURN LOOP ======= */
