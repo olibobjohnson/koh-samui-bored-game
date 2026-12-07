@@ -4203,6 +4203,9 @@ three/build/three.module.js:
 */
 </script>
 <script>
+const BUILD='20261207151551';
+/* when served from a website, check for a newer version and reload so nobody gets a stale cached copy */
+(function(){if(!/^https?:$/.test(location.protocol)||!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&!sessionStorage.getItem('ksbg-r'+m[1])){sessionStorage.setItem('ksbg-r'+m[1],'1');location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})})();
 var LS=(function(){try{var k='__ksbg';window.localStorage.setItem(k,'1');window.localStorage.removeItem(k);return window.localStorage}catch(e){var m={};return{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
 
 /* ======= MUSIC: a small band played live in the browser (Web Audio). No music files, so no licences to clear.
