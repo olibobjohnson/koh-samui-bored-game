@@ -331,6 +331,16 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .mg .qt{height:8px;border-radius:999px;background:#ffffff33;overflow:hidden}.mg .qt i{display:block;height:100%;width:100%;background:#ffd400}
 .mg .qc{display:block;width:max-content;margin:0 auto 4px;font:400 clamp(12px,3.4vh,16px) 'Luckiest Guy';color:#3a1c0b;background:#ffd400;border-radius:999px;padding:1px 10px}
 
+.mg .mgart{display:flex;align-items:end;justify-content:center;gap:6px;font-size:clamp(34px,12vh,60px);line-height:1}
+.mg .mgart svg{height:clamp(70px,26vh,130px);width:auto}
+.mg .mgst.watch{background:radial-gradient(circle at 50% 60%,#e8202a55,#3a0b0b 80%)}
+.mg .mgst.away{background:radial-gradient(circle at 50% 60%,#2fd05a88,#0b3a1a 80%)}
+.mg .mgst.away .big .l{color:#b6ff6a;animation:tfPulse .3s infinite alternate}
+.mg .lanehl{position:absolute;left:0;right:0;background:#ffd40022;border-top:2px solid #ffd40066;border-bottom:2px solid #ffd40066;transition:top .12s;pointer-events:none}
+.mg .rider{display:flex;align-items:end}.mg .rider img{height:clamp(40px,14vh,66px)!important}.mg .rider span{font-size:clamp(34px,12vh,58px);margin-left:-12px}
+.mg .pad{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;gap:10px;z-index:4}
+.mg .pad button{width:clamp(54px,18vh,84px);aspect-ratio:1;border-radius:18px;border:3px solid #fff;background:#3a1c0bcc;color:#ffd400;font-size:clamp(26px,9vh,44px);box-shadow:0 4px 0 #0008}
+.mg .pad button:active{transform:translateY(3px);background:#ff9c1a}
 .fight{display:grid;gap:8px;justify-items:center;width:100%}
 .fight h2{font-size:clamp(30px,8vh,54px)}
 .fight .score{font:800 clamp(14px,2.4vw,19px) Nunito;background:#3a1c0b;color:#ffd469;border-radius:999px;padding:4px 14px}
@@ -4351,7 +4361,7 @@ three/build/three.module.js:
 */
 </script>
 <script>
-const BUILD='1796661948';
+const BUILD='1796724762';
 /* when served from a website, check for a newer version and reload so nobody gets a stale cached copy */
 (function(){if(!/^https?:$/.test(location.protocol)||!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&!sessionStorage.getItem('ksbg-r'+m[1])){sessionStorage.setItem('ksbg-r'+m[1],'1');location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})})();
 var LS=(function(){try{var k='__ksbg';window.localStorage.setItem(k,'1');window.localStorage.removeItem(k);return window.localStorage}catch(e){var m={};return{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
@@ -4507,7 +4517,7 @@ const RULES={
   atmLandPer:100,           // land exactly on the ATM: roll and take out this many x the roll
   helmetFine:500, policeFine:1000, hospitalFee:500, tukTukFare:500,
   miniMartLoss:2, taxiOver:7,     // moves longer than this ride the songthaew
-  boxingRounds:3,helmetWindow:800,chaseGap:560,chaseCross:1100,pinFlash:1100,shellSwaps:7,shellSpeed:330,geckoNeed:8,geckoUp:900,coconutsNeeded:5,pourSpeed:115,pourTolerance:3,sawTaps:30,hlPrize:500,qGameChance:.5,boxingSecs:15,boxingHit:6,boxingCooldown:110,duelSecs:60,nailSpeed:140,quizQs:5,quizSecs:15, boxingBets:[200,500,1000], freeFlowCost:500, cheapBarPrice:50, touristTip:500, flatTyre:500
+  boxingRounds:3,helmetWindow:1000,chaseGap:650,chaseCross:1250,pinFlash:1100,shellSwaps:7,shellSpeed:330,geckoNeed:8,geckoUp:900,coconutsNeeded:5,pourSpeed:115,pourTolerance:3,sawTaps:30,hlPrize:500,qGameChance:.5,boxingSecs:15,boxingHit:6,boxingCooldown:110,duelSecs:60,nailSpeed:140,quizQs:5,quizSecs:15, boxingBets:[200,500,1000], freeFlowCost:500, cheapBarPrice:50, touristTip:500, flatTyre:500
 };
 const PIECES=[['ele','Elephant'],['tiger','Tiger'],['dragon','Dragon'],['ganesh','Ganesh'],['pene','Lucky charm'],['pene2','Lucky man']];
 const COLORS=['#ff4d2e','#2f7bff','#2fd05a','#ffd400','#c04dff','#ff6fc1'];
@@ -4756,9 +4766,9 @@ async function jail(p){const lf=Math.floor(p.f/2);await jump(p,JAIL);const out=M
 /* ======= MINI-GAMES: shared full-screen frame ======= */
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
 const MINI=()=>G&&G.minis!==false;
-function mg({title,p,tag,how,go='Ready? GO',count=true,play}){return new Promise(res=>{
+function mg({title,p,tag,how,art='',go='Ready? GO',count=true,play}){return new Promise(res=>{
  const el=document.createElement('div');el.className='mg';if(p)el.style.setProperty('--c',p.c);
- el.innerHTML=`<div class="mghd"><b>${esc(title)}</b>${p?`<span>${esc(tag||p.n)}</span>`:''}<i class="mgt"></i></div><div class="mgst"><div class="mgov"><p class="how">${how}</p><button class="go ready">${esc(go)}</button></div></div>`;
+ el.innerHTML=`<div class="mghd"><b>${esc(title)}</b>${p?`<span>${esc(tag||p.n)}</span>`:''}<i class="mgt"></i></div><div class="mgst"><div class="mgov">${art?`<div class="mgart">${art}</div>`:''}<p class="how">${how}</p><button class="go ready">${esc(go)}</button></div></div>`;
  document.body.appendChild(el);const st=el.querySelector('.mgst'),T=el.querySelector('.mgt');let ivs=[];
  const c={el,st,p,done:false,
   clock(secs,hidden){return new Promise(r=>{let left=secs;if(!hidden)T.textContent=left;const iv=setInterval(()=>{left--;if(!hidden)T.textContent=Math.max(0,left);if(left<=0){clearInterval(iv);r()}},1000);ivs.push(iv)})},
@@ -4785,11 +4795,11 @@ const pinGame=p=>mg({title:'ATM PIN',p,how:'A 4-digit PIN flashes up for a secon
  return{ok,res:ok?'PIN correct!':got.length<4?'Too slow!':'Wrong PIN!',sub:ok?'Double cash!':`It was ${pin}`,val:ok}}});
 
 /* Helmet check: tap the moment the cop looks away */
-const helmetGame=p=>mg({title:'Helmet check!',p,how:"No helmet! The cop is watching you. Tap the screen the moment he LOOKS AWAY to sneak past. Tap too early or too late and you're fined.",play:async c=>{
- c.st.insertAdjacentHTML('beforeend','<div class="big"><div class="e">${COP(false)}</div><div class="l">Watching you…</div></div>');
+const helmetGame=p=>mg({title:'Helmet check!',p,art:COP(false),how:"No helmet! The policeman is watching you. Wait while he's looking at you, then tap the screen the moment he TURNS HIS BACK to sneak past. Tap too early or too late and you're fined.",play:async c=>{
+ c.st.insertAdjacentHTML('beforeend',`<div class="big"><div class="e">${COP(false)}</div><div class="l">👀 He's watching… don't move!</div></div>`);
  const E=c.st.querySelector('.big .e'),L=c.st.querySelector('.big .l');let state='watch',result=null;
- const tap=new Promise(r=>{c.st.onpointerdown=e=>{e.preventDefault();if(result)return;result=state==='away'?'ok':state==='watch'?'early':'slow';r()}});
- const turn=(async()=>{await nap(1300+Math.random()*2600);if(result)return;state='away';E.innerHTML=COP(true);L.textContent='GO NOW!';SFX.honk();c.st.classList.add('flash');await nap(RULES.helmetWindow);if(!result){state='back';result='slow';E.innerHTML=COP(false);L.textContent='Caught you!'}})();
+ c.st.classList.add('watch');const tap=new Promise(r=>{c.st.onpointerdown=e=>{e.preventDefault();if(result)return;result=state==='away'?'ok':state==='watch'?'early':'slow';r()}});
+ const turn=(async()=>{await nap(1300+Math.random()*2600);if(result)return;state='away';E.innerHTML=COP(true);L.textContent='He turned his back. TAP NOW!';c.st.classList.remove('watch');c.st.classList.add('away');SFX.honk();await nap(RULES.helmetWindow);if(!result){state='back';result='slow';E.innerHTML=COP(false);L.textContent='Caught you!'}})();
  await Promise.race([tap,turn]);await nap(10);
  const ok=result==='ok';return{ok,res:ok?'Sneaked past!':'Busted!',sub:ok?'Free pass':result==='early'?'He saw you move!':'Too slow!',val:ok}}});
 
@@ -4870,8 +4880,11 @@ const TOURIST=()=>{const c=SHIRTS[Math.random()*SHIRTS.length|0],h=Math.random()
 function runner(c,o){return new Promise(res=>{
  const st=c.st,[,,W,H]=local(st,{clientX:0,clientY:0}),ly=[.2,.5,.8].map(f=>f*H),px=W*.12;
  st.insertAdjacentHTML('beforeend',[.35,.65].map(f=>`<div class="lane" style="top:${f*H}px"></div>`).join(''));
- const me=c.ent(o.me);me.style.setProperty('--c',c.p.c);let lane=1;const place=()=>{me.style.left=px+'px';me.style.top=ly[lane]+'px'};place();
- st.onpointerdown=e=>{e.preventDefault();const y=local(st,e)[1];lane=Math.max(0,Math.min(2,lane+(y<ly[lane]?-1:1)));SFX.hop(2);place()};
+ const me=c.ent(o.me);me.style.setProperty('--c',c.p.c);let lane=1;const hl=document.createElement('div');hl.className='lanehl';st.appendChild(hl);
+ const place=()=>{me.style.left=px+'px';me.style.top=ly[lane]+'px';hl.style.top=(ly[lane]-H*.15)+'px';hl.style.height=H*.3+'px'};place();
+ const mv=d=>{lane=Math.max(0,Math.min(2,lane+d));SFX.hop(2);place()};
+ if(o.pad){st.insertAdjacentHTML('beforeend','<div class="pad"><button data-d="-1">▲</button><button data-d="1">▼</button></div>');st.querySelectorAll('.pad button').forEach(b=>b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();mv(+b.dataset.d)})}
+ st.onpointerdown=e=>{e.preventDefault();const y=local(st,e)[1];mv(o.pad?(y<H/2?-1:1):(y<ly[lane]?-1:1))};
  let obs=[],hits=0,last=performance.now(),t=0,nextAt=400,done=false;const end=v=>{if(done)return;done=true;res(v)};
  c.clock(o.secs).then(()=>end({hits,safe:o.stopOnHit?true:hits===0}));
  (function f(now){if(done||c.done)return;const dt=Math.min(50,now-last);last=now;t+=dt;
@@ -4880,8 +4893,8 @@ function runner(c,o){return new Promise(res=>{
    if(!ob.hit&&ob.L===lane&&Math.abs(ob.x-px)<Math.max(30,Math.min(W*.06,48))){ob.hit=1;hits++;SFX.bad();ob.d.style.opacity=.35;st.classList.remove('flash');void st.offsetWidth;st.classList.add('flash');if(navigator.vibrate)try{navigator.vibrate(60)}catch(_){}if(o.onHit)o.onHit(hits);if(o.stopOnHit)return end({hits,safe:false})}
    if(ob.x<-80&&ob.d.isConnected)ob.d.remove()}
   requestAnimationFrame(f)})(last)})}
-const chaseGame=p=>mg({title:'Run for it!',p,how:'The police are after you! Tap above or below your bike to switch lanes and dodge the cops for 6 seconds. Get grabbed and you go to jail.',play:async c=>{
- const r=await runner(c,{me:`${img(p.pc)}<div style="font-size:.6em;margin-top:-10px">🛵</div>`,enemy:()=>COP(false),gap:RULES.chaseGap,cross:RULES.chaseCross,secs:6,stopOnHit:true});
+const chaseGame=p=>mg({title:'Run for it!',p,art:`<span style="font-size:.8em">🛵💨</span>${COP(false)}${COP(false)}`,how:'The police have set up roadblocks! Ride your scooter past them: use the ▲ and ▼ buttons (or tap the top or bottom of the screen) to change lanes. Dodge every policeman for 6 seconds to get away. Get grabbed and you go to jail.',play:async c=>{
+ const r=await runner(c,{pad:true,me:`<div class="rider">${img(p.pc)}<span>🛵</span></div>`,enemy:()=>COP(false),gap:RULES.chaseGap,cross:RULES.chaseCross,secs:6,stopOnHit:true});
  return{ok:r.safe,res:r.safe?'You got away!':'Caught!',sub:r.safe?'Free pass':'Off to jail',val:r.safe}}});
 const dodgeGame=p=>mg({title:'Walking Street!',p,how:'Dodge the tourists! Tap above or below you to switch lanes for 7 seconds. Every tourist you bump into knocks a drink off your score.',play:async c=>{
  const r=await runner(c,{me:img(p.pc),enemy:TOURIST,gap:520,cross:1600,secs:7});
